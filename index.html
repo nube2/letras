@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#24204f" />
+    <meta
+      name="description"
+      content="Juego de vocabulario en español: di una palabra de cada tema que empiece por la letra dada."
+    />
+    <title>Letras — Juego de vocabulario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #24204f;
+        --cream: #fffaf0;
+        --coral: #ff6b5e;
+        --lime: #d9f255;
+        --lavender: #9488d8;
+        --muted: #67617c;
+        --line: rgba(36, 32, 79, 0.16);
+        font-family: "DM Sans", sans-serif;
+        color: var(--ink);
+        font-synthesis: none;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        background: var(--ink);
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background-color: var(--ink);
+        background-image: url("assets/background-lettered.png");
+        background-position: center;
+        background-size: cover;
+        background-attachment: fixed;
+      }
+
+      button,
+      a {
+        font: inherit;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--coral);
+        outline-offset: 4px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .app-shell {
+        width: min(calc(100% - 40px), 940px);
+        min-height: calc(100vh - 40px);
+        min-height: calc(100dvh - 40px);
+        margin: 20px;
+        padding: 30px clamp(24px, 6vw, 70px) 24px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 34px;
+        background: rgba(255, 250, 240, 0.9);
+        box-shadow: 0 24px 80px rgba(20, 16, 56, 0.32);
+        backdrop-filter: blur(10px);
+      }
+
+      .app-shell::before {
+        content: "";
+        width: 280px;
+        height: 280px;
+        position: absolute;
+        right: -140px;
+        top: 20%;
+        border-radius: 50%;
+        background: var(--lime);
+        opacity: 0.13;
+        filter: blur(4px);
+        pointer-events: none;
+      }
+
+      .site-header,
+      .hero,
+      .game-section,
+      footer {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ── HEADER ── */
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: inherit;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 40px;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        border-radius: 13px 13px 13px 4px;
+        background: var(--ink);
+        color: var(--lime);
+        font-family: "Fraunces", serif;
+        font-size: 24px;
+        font-weight: 800;
+        transform: rotate(-4deg);
+        box-shadow: 0 6px 0 var(--lavender);
+      }
+
+      .site-header > p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      /* ── HERO ── */
+
+      .hero {
+        flex: 1;
+        padding: clamp(48px, 8vh, 78px) 0 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--coral);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2 {
+        margin: 10px 0 0;
+        font-family: "Fraunces", serif;
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+      }
+
+      h1 {
+        max-width: 760px;
+        font-size: clamp(48px, 7vw, 72px);
+      }
+
+      .hero-copy {
+        max-width: 500px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      /* ── PICKER ── */
+
+      .practice-picker {
+        width: min(100%, 650px);
+        margin-top: clamp(32px, 5vh, 48px);
+      }
+
+      .picker-group {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .picker-group legend {
+        margin-bottom: 10px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .topic-count-picker {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+
+      .timer-picker {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .count-option,
+      .timer-option {
+        min-height: 94px;
+        padding: 17px 20px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--ink);
+        box-shadow: 0 10px 25px rgba(36, 32, 79, 0.08);
+        cursor: pointer;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          background 180ms ease,
+          color 180ms ease;
+      }
+
+      .picker-group + .picker-group {
+        margin-top: 22px;
+      }
+
+      .count-option:nth-child(1):hover {
+        background: var(--lime);
+      }
+      .count-option:nth-child(2):hover {
+        background: var(--lavender);
+        color: #fff;
+      }
+      .count-option:nth-child(3):hover {
+        background: var(--coral);
+        color: #fff;
+      }
+      .count-option:nth-child(4):hover {
+        background: var(--ink);
+        color: var(--lime);
+      }
+
+      .timer-option {
+        min-height: 76px;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .timer-option:hover,
+      .timer-option.is-selected {
+        background: var(--ink);
+        color: var(--lime);
+      }
+
+      .count-option:hover,
+      .timer-option:hover {
+        transform: translateY(-6px) rotate(-1deg);
+        box-shadow: 0 18px 35px rgba(36, 32, 79, 0.16);
+      }
+
+      .count-option:active,
+      .timer-option:active {
+        transform: translateY(1px);
+      }
+
+      .count-option strong {
+        font-family: "Fraunces", serif;
+        font-size: 42px;
+        font-weight: 800;
+        line-height: 0.9;
+      }
+
+      .count-option span {
+        margin-top: 8px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .timer-option span {
+        font-size: 16px;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      /* ── GAME SECTION ── */
+
+      .game-section {
+        flex: 1;
+        padding: clamp(52px, 9vh, 86px) 0 42px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .game-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .game-header h2 {
+        font-size: clamp(40px, 6vw, 58px);
+      }
+
+      .text-button {
+        padding: 9px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.62);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 150ms ease;
+      }
+
+      .text-button:hover {
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      /* ── GAME AREA ── */
+
+      .game-area {
+        margin: clamp(28px, 5vh, 48px) 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .game-area.is-time-up .letter-card,
+      .game-area.is-time-up .topic-card {
+        opacity: 0.36;
+        filter: grayscale(45%) saturate(0.65);
+        transition:
+          opacity 220ms ease,
+          filter 220ms ease;
+      }
+
+      .letter-card {
+        width: 100%;
+        padding: clamp(28px, 5vw, 48px) 24px;
+        border: 0;
+        border-radius: 26px 26px 26px 8px;
+        background: var(--ink);
+        color: var(--lime);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 16px 40px rgba(36, 32, 79, 0.25);
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+        animation: card-in 520ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+      }
+
+      .letter-label {
+        position: absolute;
+        top: 20px;
+        left: 24px;
+        color: rgba(255, 250, 240, 0.5);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .letter-display {
+        font-family: "Fraunces", serif;
+        font-size: clamp(130px, 23vw, 230px);
+        font-weight: 800;
+        line-height: 0.82;
+        letter-spacing: -0.03em;
+      }
+
+      /* ── TOPIC GRID ── */
+
+      .topic-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .topic-grid[data-count="1"] {
+        grid-template-columns: 1fr;
+      }
+
+      .topic-grid[data-count="3"] .topic-card:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .topic-card {
+        min-height: 150px;
+        padding: 24px;
+        border: 0;
+        border-radius: 26px 26px 26px 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 16px 35px rgba(36, 32, 79, 0.13);
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+        animation: card-in 520ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+      }
+
+      .topic-card:nth-child(4n + 1) {
+        background: var(--lime);
+        color: var(--ink);
+      }
+      .topic-card:nth-child(4n + 2) {
+        background: var(--coral);
+        color: #fff;
+      }
+      .topic-card:nth-child(4n + 3) {
+        background: var(--lavender);
+        color: #fff;
+      }
+      .topic-card:nth-child(4n) {
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .card-meta {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .topic-card strong {
+        overflow-wrap: anywhere;
+        font-family: "Fraunces", serif;
+        font-size: clamp(24px, 4vw, 38px);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      /* ── PRIMARY BUTTON ── */
+
+      .primary-button {
+        width: min(100%, 330px);
+        min-height: 58px;
+        padding: 15px 22px;
+        border: 0;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: var(--ink);
+        color: #fff;
+        box-shadow: 0 8px 0 var(--lavender);
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 150ms ease,
+          box-shadow 150ms ease;
+      }
+
+      .primary-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 11px 0 var(--lavender);
+      }
+
+      .primary-button:active {
+        transform: translateY(1px);
+        box-shadow: 0 5px 0 var(--lavender);
+      }
+
+      .primary-button span:last-child {
+        color: var(--lime);
+        font-size: 22px;
+      }
+
+      .round-controls {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .round-controls .primary-button {
+        flex: 1 1 220px;
+      }
+
+      .timer-button {
+        flex: 0 0 150px;
+        min-height: 58px;
+        padding: 15px 22px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--coral);
+        color: #fff;
+        box-shadow: 0 8px 0 rgba(36, 32, 79, 0.18);
+        font-weight: 800;
+        cursor: pointer;
+        transition:
+          transform 150ms ease,
+          box-shadow 150ms ease,
+          background 150ms ease;
+      }
+
+      .timer-button:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 11px 0 rgba(36, 32, 79, 0.18);
+      }
+
+      .timer-button:active:not(:disabled) {
+        transform: translateY(1px);
+        box-shadow: 0 5px 0 rgba(36, 32, 79, 0.18);
+      }
+
+      .timer-button:disabled {
+        cursor: default;
+        opacity: 0.96;
+      }
+
+      footer {
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+
+      @keyframes card-in {
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* ── RESPONSIVE ── */
+
+      @media (max-width: 600px) {
+        .app-shell {
+          width: 100%;
+          min-height: 100vh;
+          min-height: 100dvh;
+          margin: 0;
+          border: 0;
+          border-radius: 0;
+        }
+
+        .site-header > p {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 58px;
+        }
+
+        .topic-count-picker {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+
+        .timer-picker {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .count-option,
+        .timer-option {
+          min-height: 92px;
+          padding: 15px;
+          border-radius: 19px;
+        }
+
+        .timer-option {
+          min-height: 58px;
+        }
+
+        .count-option strong {
+          font-size: 36px;
+        }
+
+        .game-header {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .topic-grid {
+          gap: 12px;
+        }
+
+        .topic-card {
+          min-height: 120px;
+          padding: 17px;
+          border-radius: 20px 20px 20px 7px;
+        }
+
+        .topic-card strong {
+          font-size: clamp(21px, 6vw, 30px);
+        }
+
+        .round-controls {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 12px;
+        }
+
+        .round-controls .primary-button,
+        .timer-button {
+          width: 100%;
+          flex-basis: auto;
+        }
+      }
+
+      @media (max-width: 390px) {
+        .app-shell {
+          padding-inline: 18px;
+        }
+
+        .topic-grid {
+          grid-template-columns: 1fr !important;
+        }
+
+        .topic-grid .topic-card:last-child {
+          grid-column: auto !important;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Inicio de Letras">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>LETRAS</span>
+        </a>
+        <p>Juego de vocabulario en español</p>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Hablamos en North York</p>
+        <h1 id="page-title">¡Elige tu reto!</h1>
+        <p class="hero-copy">
+          Elige cuántos temas quieres. Te damos una letra al azar y tienes que
+          decir una palabra de cada tema que empiece por esa letra.
+        </p>
+
+        <div class="practice-picker">
+          <fieldset class="picker-group">
+            <legend>¿Cuántos temas quieres?</legend>
+            <div class="topic-count-picker">
+              <button class="count-option" type="button" data-count="1">
+                <strong>1</strong>
+                <span>tema</span>
+              </button>
+              <button class="count-option" type="button" data-count="2">
+                <strong>2</strong>
+                <span>temas</span>
+              </button>
+              <button class="count-option" type="button" data-count="3">
+                <strong>3</strong>
+                <span>temas</span>
+              </button>
+              <button class="count-option" type="button" data-count="4">
+                <strong>4</strong>
+                <span>temas</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="picker-group">
+            <legend>¿Cuánto tiempo quieres?</legend>
+            <div class="timer-picker">
+              <button
+                class="timer-option"
+                type="button"
+                data-duration="30"
+                aria-pressed="false"
+              >
+                <span>30 segundos</span>
+              </button>
+              <button
+                class="timer-option is-selected"
+                type="button"
+                data-duration="60"
+                aria-pressed="true"
+              >
+                <span>1 minuto</span>
+              </button>
+              <button
+                class="timer-option"
+                type="button"
+                data-duration="120"
+                aria-pressed="false"
+              >
+                <span>2 minutos</span>
+              </button>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section
+        id="juego"
+        class="game-section"
+        aria-labelledby="game-title"
+        aria-live="polite"
+        tabindex="-1"
+        hidden
+      >
+        <div class="game-header">
+          <div>
+            <p class="eyebrow">Tu ronda</p>
+            <h2 id="game-title">¡A jugar!</h2>
+          </div>
+          <button id="change-options" class="text-button" type="button">
+            Cambiar temas
+          </button>
+        </div>
+
+        <div id="game-area" class="game-area"></div>
+
+        <div class="round-controls">
+          <button id="nueva-letra" class="primary-button" type="button">
+            <span>Nueva letra</span>
+            <span aria-hidden="true">↻</span>
+          </button>
+          <button
+            id="timer-button"
+            class="timer-button"
+            type="button"
+            aria-live="polite"
+          >
+            Iniciar
+          </button>
+        </div>
+      </section>
+
+      <footer>Un juego de vocabulario en español</footer>
+    </main>
+
+    <script>
+      const LETTERS = [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "L",
+        "M",
+        "N",
+        "Ñ",
+        "O",
+        "P",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "Y",
+        "Z",
+      ];
+
+      const TOPICS = [
+        "Animal",
+        "Comida",
+        "País",
+        "Ciudad",
+        "Nombre de persona",
+        "Profesión u oficio",
+        "Deporte",
+        "Ropa o accesorio",
+        "Fruta",
+        "Verdura",
+        "Instrumento musical",
+        "Parte del cuerpo",
+        "Objeto de la casa",
+        "Medio de transporte",
+        "Bebida",
+        "Mueble",
+        "Sentimiento o emoción",
+        "Color",
+        "Apellido",
+        "Marca o empresa",
+        "Juego o pasatiempo",
+        "Herramienta",
+        "Elemento de la naturaleza",
+        "Personaje famoso",
+        "Cosa de la cocina",
+        "Palabra para describir a alguien",
+        "Lugar turístico",
+        "Cosa que llevas de viaje",
+      ];
+
+      const state = {
+        count: 0,
+        previousLetter: null,
+        timerDuration: 60,
+        timerRemaining: 60,
+        timerId: null,
+      };
+
+      const elements = {
+        hero: document.querySelector(".hero"),
+        gameSection: document.querySelector("#juego"),
+        gameArea: document.querySelector("#game-area"),
+        countOptions: document.querySelectorAll(".count-option"),
+        timerOptions: document.querySelectorAll(".timer-option"),
+        nuevaLetra: document.querySelector("#nueva-letra"),
+        timerButton: document.querySelector("#timer-button"),
+        changeOptions: document.querySelector("#change-options"),
+      };
+
+      function randomIndex(length) {
+        if (window.crypto?.getRandomValues) {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          return buf[0] % length;
+        }
+        return Math.floor(Math.random() * length);
+      }
+
+      function chooseLetter() {
+        let letter;
+        do {
+          letter = LETTERS[randomIndex(LETTERS.length)];
+        } while (LETTERS.length > 1 && letter === state.previousLetter);
+        state.previousLetter = letter;
+        return letter;
+      }
+
+      function chooseTopics(count) {
+        const pool = [...TOPICS];
+        const selected = [];
+        while (selected.length < count) {
+          selected.push(pool.splice(randomIndex(pool.length), 1)[0]);
+        }
+        return selected;
+      }
+
+      function createLetterCard(letter) {
+        const card = document.createElement("div");
+        card.className = "letter-card";
+
+        const label = document.createElement("span");
+        label.className = "letter-label";
+        label.textContent = "Tu letra";
+
+        const display = document.createElement("span");
+        display.className = "letter-display";
+        display.setAttribute("aria-label", `Letra ${letter}`);
+        display.textContent = letter;
+
+        card.append(label, display);
+        return card;
+      }
+
+      function createTopicCard(topic, index) {
+        const card = document.createElement("article");
+        card.className = "topic-card";
+        card.style.animationDelay = `${(index + 1) * 100}ms`;
+
+        const meta = document.createElement("div");
+        meta.className = "card-meta";
+        meta.textContent = `Tema ${index + 1}`;
+
+        const text = document.createElement("strong");
+        text.textContent = topic;
+
+        card.append(meta, text);
+        return card;
+      }
+
+      function clearTimer() {
+        if (state.timerId) {
+          window.clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function resetTimer() {
+        clearTimer();
+        state.timerRemaining = state.timerDuration;
+        elements.timerButton.textContent = "Iniciar";
+        elements.timerButton.disabled = false;
+        elements.gameArea.classList.remove("is-time-up");
+      }
+
+      function updateTimerButton() {
+        elements.timerButton.textContent = `${state.timerRemaining} s`;
+      }
+
+      function finishTimer() {
+        clearTimer();
+        state.timerRemaining = 0;
+        updateTimerButton();
+        elements.gameArea.classList.add("is-time-up");
+      }
+
+      function startTimer() {
+        if (state.timerId) return;
+
+        state.timerRemaining = state.timerDuration;
+        elements.gameArea.classList.remove("is-time-up");
+        elements.timerButton.disabled = true;
+        updateTimerButton();
+
+        state.timerId = window.setInterval(() => {
+          state.timerRemaining = Math.max(0, state.timerRemaining - 5);
+          updateTimerButton();
+
+          if (state.timerRemaining === 0) {
+            finishTimer();
+          }
+        }, 5000);
+      }
+
+      function selectTimer(duration) {
+        state.timerDuration = duration;
+        state.timerRemaining = duration;
+
+        elements.timerOptions.forEach((btn) => {
+          const isSelected = Number(btn.dataset.duration) === duration;
+          btn.classList.toggle("is-selected", isSelected);
+          btn.setAttribute("aria-pressed", String(isSelected));
+        });
+      }
+
+      function renderGame() {
+        const letter = chooseLetter();
+        const topics = chooseTopics(state.count);
+
+        const grid = document.createElement("div");
+        grid.className = "topic-grid";
+        grid.dataset.count = state.count;
+        topics.forEach((topic, i) => grid.append(createTopicCard(topic, i)));
+
+        elements.gameArea.replaceChildren(createLetterCard(letter), grid);
+        resetTimer();
+      }
+
+      function startGame(count) {
+        state.count = count;
+        elements.hero.hidden = true;
+        elements.gameSection.hidden = false;
+        renderGame();
+        elements.gameSection.focus({ preventScroll: true });
+      }
+
+      function showPicker() {
+        resetTimer();
+        elements.gameSection.hidden = true;
+        elements.hero.hidden = false;
+        elements.countOptions[0].focus();
+      }
+
+      elements.countOptions.forEach((btn) => {
+        btn.addEventListener("click", () =>
+          startGame(Number(btn.dataset.count)),
+        );
+      });
+
+      elements.timerOptions.forEach((btn) => {
+        btn.addEventListener("click", () =>
+          selectTimer(Number(btn.dataset.duration)),
+        );
+      });
+
+      elements.nuevaLetra.addEventListener("click", renderGame);
+      elements.timerButton.addEventListener("click", startTimer);
+      elements.changeOptions.addEventListener("click", showPicker);
+    </script>
+  </body>
+</html>
